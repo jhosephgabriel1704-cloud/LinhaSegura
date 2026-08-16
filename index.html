@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linha Segura</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #090909;
+    color: white;
+    min-height: 100vh;
+}
+
+/* LOGIN */
+.login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    background: #151515;
+    padding: 35px;
+    border-radius: 25px;
+    border: 1px solid #6c2bd9;
+    box-shadow: 0 0 35px rgba(108,43,217,.25);
+    text-align: center;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #7b2cff, #4c16a8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+h1 {
+    margin-top: 15px;
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin: 10px 0 25px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    border-radius: 12px;
+    border: 1px solid #333;
+    background: #0d0d0d;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #7b2cff;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 12px;
+    background: #7028e4;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.login-btn:hover {
+    background: #873fff;
+}
+
+/* APP */
+.app {
+    display: none;
+    min-height: 100vh;
+}
+
+header {
+    height: 75px;
+    background: #111;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #7028e4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.logout {
+    background: #222;
+    color: #ddd;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px 100px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 28px;
+}
+
+.welcome p {
+    color: #999;
+    margin-top: 6px;
+}
+
+/* EMERGENCY */
+.emergency {
+    background: linear-gradient(135deg, #3b126b, #16091f);
+    border: 1px solid #7028e4;
+    border-radius: 22px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.emergency h3 {
+    margin-bottom: 8px;
+}
+
+.emergency p {
+    color: #bbb;
+    margin-bottom: 18px;
+}
+
+.emergency-btn {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: #7028e4;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 0 30px rgba(112,40,228,.4);
+}
+
+.emergency-btn:hover {
+    transform: scale(1.04);
+    background: #873fff;
+}
+
+/* CARDS */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 18px;
+    padding: 22px;
+    min-height: 170px;
+    transition: .2s;
+}
+
+.card:hover {
+    border-color: #7028e4;
+    transform: translateY(-3px);
+}
+
+.icon {
+    width: 45px;
+    height: 45px;
+    background: #261044;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.card button {
+    margin-top: 15px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: #7028e4;
+    color: white;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 450px;
+    background: #151515;
+    border: 1px solid #7028e4;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.modal-box h2 {
+    margin-bottom: 15px;
+}
+
+.close {
+    float: right;
+    background: #222;
+    color: white;
+    padding: 7px 11px;
+    border-radius: 8px;
+}
+
+/* MAPA */
+.map {
+    height: 230px;
+    background:
+        linear-gradient(45deg, #171717 25%, transparent 25%),
+        linear-gradient(-45deg, #171717 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #171717 75%),
+        linear-gradient(-45deg, transparent 75%, #171717 75%);
+    background-size: 45px 45px;
+    background-color: #101010;
+    border-radius: 15px;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+    header {
+        padding: 0 15px;
+    }
+
+    main {
+        padding: 20px 15px 80px;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+    .emergency-btn {
+        width: 125px;
+        height: 125px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="login" id="login">
+
+    <div class="login-box">
+
+        <div class="logo">LS</div>
+
+        <h1>Linha Segura</h1>
+
+        <p class="subtitle">
+            Tecnologia, prevenção e uma rede de proteção.
+        </p>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Seu e-mail"
+        >
+
+        <input
+            type="password"
+            id="senha"
+            placeholder="Sua senha"
+        >
+
+        <button class="login-btn" onclick="entrar()">
+            Entrar
+        </button>
+
+        <p id="erro" style="color:#ff6b6b;margin-top:12px;"></p>
+
+    </div>
+
+</section>
+
+
+<section class="app" id="app">
+
+<header>
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            LS
+        </div>
+
+        <strong>Linha Segura</strong>
+
+    </div>
+
+    <button class="logout" onclick="sair()">
+        Sair
+    </button>
+
+</header>
+
+
+<main>
+
+    <div class="welcome">
+
+        <h2>Olá, seja bem-vinda! 👋</h2>
+
+        <p>
+            Sua segurança começa com informação e prevenção.
+        </p>
+
+    </div>
+
+
+    <section class="emergency">
+
+        <h3>Precisa de ajuda?</h3>
+
+        <p>
+            Acione seu alerta de emergência.
+        </p>
+
+        <button class="emergency-btn" onclick="emergencia()">
+            SOS
+        </button>
+
+    </section>
+
+
+    <section class="grid">
+
+        <div class="card">
+
+            <div class="icon">📍</div>
+
+            <h3>Compartilhar localização</h3>
+
+            <p>
+                Envie sua localização para seus contatos de confiança.
+            </p>
+
+            <button onclick="localizacao()">
+                Compartilhar
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🗺️</div>
+
+            <h3>Mapa colaborativo</h3>
+
+            <p>
+                Consulte áreas de atenção e situações relatadas.
+            </p>
+
+            <button onclick="abrirModal('mapa')">
+                Abrir mapa
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🔔</div>
+
+            <h3>Alertas preventivos</h3>
+
+            <p>
+                Receba avisos sobre situações de atenção próximas.
+            </p>
+
+            <button onclick="alert('Alertas preventivos ativados!')">
+                Ativar alertas
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">👤</div>
+
+            <h3>Modo discreto</h3>
+
+            <p>
+                Interface simplificada para situações delicadas.
+            </p>
+
+            <button onclick="modoDiscreto()">
+                Ativar modo
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">ℹ️</div>
+
+            <h3>Central de informações</h3>
+
+            <p>
+                Acesse orientações e informações importantes.
+            </p>
+
+            <button onclick="abrirModal('info')">
+                Ver informações
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">👥</div>
+
+            <h3>Contatos de confiança</h3>
+
+            <p>
+                Cadastre pessoas que poderão receber seus alertas.
+            </p>
+
+            <button onclick="abrirModal('contatos')">
+                Gerenciar
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+</section>
+
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="fecharModal()">
+            ✕
+        </button>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function entrar() {
+
+    const email = document.getElementById("email").value;
+    const senha = document.getElementById("senha").value;
+    const erro = document.getElementById("erro");
+
+    if (!email || !senha) {
+
+        erro.innerText =
+            "Digite seu e-mail e sua senha.";
+
+        return;
+    }
+
+    if (!email.includes("@")) {
+
+        erro.innerText =
+            "Digite um e-mail válido.";
+
+        return;
+    }
+
+    document.getElementById("login").style.display = "none";
+
+    document.getElementById("app").style.display = "block";
+}
+
+
+function sair() {
+
+    document.getElementById("app").style.display = "none";
+
+    document.getElementById("login").style.display = "flex";
+}
+
+
+function emergencia() {
+
+    const confirmar = confirm(
+        "Deseja realmente acionar o alerta de emergência?"
+    );
+
+    if (confirmar) {
+
+        alert(
+            "Alerta de emergência acionado!\n\n" +
+            "Em uma versão real, seus contatos de confiança receberiam o alerta."
+        );
+
+    }
+
+}
+
+
+function localizacao() {
+
+    if (!navigator.geolocation) {
+
+        alert(
+            "Seu navegador não suporta localização."
+        );
+
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const latitude =
+                position.coords.latitude;
+
+            const longitude =
+                position.coords.longitude;
+
+            alert(
+                "Localização encontrada!\n\n" +
+                "Latitude: " +
+                latitude.toFixed(5) +
+                "\nLongitude: " +
+                longitude.toFixed(5) +
+                "\n\nEm uma versão real, essa localização seria enviada aos contatos de confiança."
+            );
+
+        },
+
+        function() {
+
+            alert(
+                "Não foi possível acessar sua localização."
+            );
+
+        }
+
+    );
+
+}
+
+
+function modoDiscreto() {
+
+    document.body.style.background = "#111";
+
+    document.querySelector(".app").style.filter =
+        "grayscale(0.8)";
+
+    alert(
+        "Modo discreto ativado."
+    );
+
+}
+
+
+function abrirModal(tipo) {
+
+    const modal =
+        document.getElementById("modal");
+
+    const content =
+        document.getElementById("modalContent");
+
+    modal.style.display = "flex";
+
+
+    if (tipo === "mapa") {
+
+        content.innerHTML = `
+
+            <h2>Mapa colaborativo</h2>
+
+            <p style="color:#aaa;">
+                Áreas de atenção relatadas pela comunidade.
+            </p>
+
+            <div class="map">
+                🗺️ Mapa de segurança
+            </div>
+
+            <button
+                style="
+                margin-top:15px;
+                padding:12px;
+                background:#7028e4;
+                color:white;
+                border:0;
+                border-radius:10px;
+                "
+                onclick="alert('Situação registrada no mapa.')"
+            >
+                + Relatar situação
+            </button>
+
+        `;
+
+    }
+
+
+    if (tipo === "info") {
+
+        content.innerHTML = `
+
+            <h2>Central de informações</h2>
+
+            <p style="color:#aaa;line-height:1.7;">
+
+                • Procure um local seguro em uma situação de risco.
+                <br><br>
+
+                • Mantenha seus contatos de confiança atualizados.
+                <br><br>
+
+                • Utilize os recursos de emergência quando necessário.
+                <br><br>
+
+                • Em uma situação de perigo imediato,
+                procure ajuda dos serviços de emergência da sua região.
+
+            </p>
+
+        `;
+
+    }
+
+
+    if (tipo === "contatos") {
+
+        content.innerHTML = `
+
+            <h2>Contatos de confiança</h2>
+
+            <p style="color:#aaa;margin-bottom:15px;">
+
+                Cadastre pessoas que poderão receber seus alertas.
+
+            </p>
+
+            <input
+                type="text"
+                id="nomeContato"
+                placeholder="Nome do contato"
+            >
+
+            <input
+                type="tel"
+                id="telefoneContato"
+                placeholder="Telefone"
+            >
+
+            <button
+                style="
+                width:100%;
+                padding:13px;
+                background:#7028e4;
+                color:white;
+                border:0;
+                border-radius:10px;
+                margin-top:10px;
+                "
+                onclick="salvarContato()"
+            >
+                Salvar contato
+            </button>
+
+            <p
+                id="contatoSalvo"
+                style="color:#aaa;margin-top:15px;"
+            ></p>
+
+        `;
+
+    }
+
+}
+
+
+function salvarContato() {
+
+    const nome =
+        document.getElementById("nomeContato").value;
+
+    const telefone =
+        document.getElementById("telefoneContato").value;
+
+    if (!nome || !telefone) {
+
+        alert(
+            "Preencha os dados do contato."
+        );
+
+        return;
+    }
+
+    document.getElementById("contatoSalvo").innerText =
+        "Contato " + nome + " salvo com sucesso!";
+
+}
+
+
+function fecharModal() {
+
+    document.getElementById("modal").style.display =
+        "none";
+
+}
+
+</script>
+
+</body>
+</html>
